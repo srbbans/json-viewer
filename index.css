@@ -1,0 +1,1419 @@
+/* ============================================
+   JSON to Mindmap - Modern Design System
+   ============================================ */
+
+:root {
+    /* Colors - Dark Theme */
+    --bg-primary: #0f0f1a;
+    --bg-secondary: #1a1a2e;
+    --bg-tertiary: #252540;
+    --bg-card: rgba(30, 30, 50, 0.8);
+    --bg-glass: rgba(255, 255, 255, 0.03);
+
+    /* Accent Colors */
+    --accent-purple: #8B5CF6;
+    --accent-blue: #3B82F6;
+    --accent-cyan: #06B6D4;
+    --accent-pink: #EC4899;
+    --accent-green: #10B981;
+    --accent-orange: #F59E0B;
+    --accent-red: #EF4444;
+
+    /* Mindmap Node Colors - Professional Level-based Palette */
+    --node-lvl0: #f3e8ff;
+    --node-lvl0-text: #6b21a8;
+    --node-lvl0-border: #ddd6fe;
+
+    --node-lvl1: #eff6ff;
+    --node-lvl1-text: #1e40af;
+    --node-lvl1-border: #dbeafe;
+
+    --node-lvl2: #f0fdf4;
+    --node-lvl2-text: #15803d;
+    --node-lvl2-border: #dcfce7;
+
+    --node-lvl3: #fff7ed;
+    --node-lvl3-text: #c2410c;
+    --node-lvl3-border: #ffedd5;
+
+    --node-lvl4: #fdf2f8;
+    --node-lvl4-text: #be185d;
+    --node-lvl4-border: #fce7f3;
+
+    --node-leaf: #f8fafc;
+    --node-leaf-text: #475569;
+    --node-leaf-border: #f1f5f9;
+
+    --connector-color: #cbd5e1;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #8B5CF6 0%, #06B6D4 100%);
+    --gradient-secondary: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+    --gradient-accent: linear-gradient(135deg, #EC4899 0%, #8B5CF6 100%);
+
+    /* Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-tertiary: rgba(255, 255, 255, 0.5);
+    --text-muted: rgba(255, 255, 255, 0.3);
+
+    /* Border */
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-light: rgba(255, 255, 255, 0.12);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 30px rgba(139, 92, 246, 0.3);
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+
+    /* Border Radius - More Rounded */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 30px;
+    --radius-full: 9999px;
+
+    /* Transitions - Smooth easing */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --duration-fast: 150ms;
+    --duration-normal: 300ms;
+    --duration-slow: 500ms;
+    --duration-slower: 700ms;
+
+    /* Typography */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* Background Effects */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(ellipse 80% 50% at 20% 40%, rgba(139, 92, 246, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(6, 182, 212, 0.1), transparent);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================
+   App Container
+   ============================================ */
+
+.app-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: var(--space-md);
+    gap: var(--space-md);
+    transition: padding var(--duration-normal) var(--ease-smooth);
+}
+
+/* ============================================
+   Header
+   ============================================ */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.header-actions {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-out);
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: var(--shadow-sm), 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md), 0 0 30px rgba(139, 92, 246, 0.4);
+}
+
+.btn-secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-light);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-glass);
+    color: var(--text-primary);
+    border-color: var(--accent-purple);
+}
+
+/* ============================================
+   Main Content - Split Panels
+   ============================================ */
+
+.main-content {
+    flex: 1;
+    display: flex;
+    gap: var(--space-md);
+    min-height: 0;
+    transition: gap var(--duration-normal) var(--ease-smooth);
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all var(--duration-slow) var(--ease-smooth);
+}
+
+.editor-panel {
+    flex: 1;
+    min-width: 300px;
+}
+
+.preview-panel {
+    flex: 1.2;
+    min-width: 400px;
+}
+
+/* Panel Header */
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-subtle);
+    flex-wrap: wrap;
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.panel-title svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--accent-purple);
+}
+
+.panel-status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    animation: pulse 2s infinite;
+}
+
+.status-dot.valid {
+    background: var(--accent-green);
+    box-shadow: 0 0 10px var(--accent-green);
+}
+
+.status-dot.invalid {
+    background: var(--accent-red);
+    box-shadow: 0 0 10px var(--accent-red);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.panel-info {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--bg-glass);
+    border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   Fullscreen Button
+   ============================================ */
+
+.fullscreen-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-out);
+}
+
+.fullscreen-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--text-secondary);
+    transition: stroke var(--duration-normal) var(--ease-out);
+}
+
+.fullscreen-btn:hover {
+    background: var(--gradient-primary);
+    border-color: transparent;
+}
+
+.fullscreen-btn:hover svg {
+    stroke: white;
+}
+
+.fullscreen-btn .icon-collapse {
+    display: none;
+}
+
+/* Fullscreen Mode */
+.preview-panel.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    border-radius: 0;
+    margin: 0;
+    max-width: none;
+    animation: fullscreenIn var(--duration-slow) var(--ease-out);
+}
+
+.preview-panel.fullscreen .fullscreen-btn .icon-expand {
+    display: none;
+}
+
+.preview-panel.fullscreen .fullscreen-btn .icon-collapse {
+    display: block;
+}
+
+@keyframes fullscreenIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Hide other elements in fullscreen */
+.app-container.has-fullscreen .app-header,
+.app-container.has-fullscreen .editor-panel,
+.app-container.has-fullscreen .resizer {
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+}
+
+/* ============================================
+   View Toggle
+   ============================================ */
+
+.view-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--bg-secondary);
+    padding: 3px;
+    border-radius: var(--radius-md);
+}
+
+.view-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: 6px 12px;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--duration-normal) var(--ease-out);
+}
+
+.view-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+.view-btn:hover {
+    color: var(--text-secondary);
+    background: var(--bg-glass);
+}
+
+.view-btn.active {
+    color: var(--text-primary);
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* View Containers */
+.view-container {
+    display: none;
+    flex: 1;
+    overflow: auto;
+    padding: var(--space-lg);
+}
+
+.view-container.active {
+    display: block;
+    animation: fadeIn var(--duration-normal) var(--ease-out);
+}
+
+/* ============================================
+   Nodes/Data View
+   ============================================ */
+
+.nodes-wrapper {
+    flex: 1;
+    overflow: auto;
+    padding: var(--space-lg);
+}
+
+.nodes-container {
+    min-height: 100%;
+}
+
+.nodes-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.875rem;
+}
+
+.nodes-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nodes-table th {
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-tertiary);
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.nodes-table th:first-child {
+    border-radius: var(--radius-md) 0 0 0;
+}
+
+.nodes-table th:last-child {
+    border-radius: 0 var(--radius-md) 0 0;
+}
+
+.nodes-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+}
+
+.nodes-table tr {
+    transition: background var(--duration-fast) var(--ease-out);
+}
+
+.nodes-table tbody tr:hover {
+    background: var(--bg-glass);
+}
+
+/* Node row animation */
+.nodes-table tbody tr {
+    animation: nodeRowSlideIn var(--duration-normal) var(--ease-spring) forwards;
+    opacity: 0;
+}
+
+@keyframes nodeRowSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.nodes-table tbody tr:nth-child(1) {
+    animation-delay: 0ms;
+}
+
+.nodes-table tbody tr:nth-child(2) {
+    animation-delay: 20ms;
+}
+
+.nodes-table tbody tr:nth-child(3) {
+    animation-delay: 40ms;
+}
+
+.nodes-table tbody tr:nth-child(4) {
+    animation-delay: 60ms;
+}
+
+.nodes-table tbody tr:nth-child(5) {
+    animation-delay: 80ms;
+}
+
+.nodes-table tbody tr:nth-child(6) {
+    animation-delay: 100ms;
+}
+
+.nodes-table tbody tr:nth-child(7) {
+    animation-delay: 120ms;
+}
+
+.nodes-table tbody tr:nth-child(8) {
+    animation-delay: 140ms;
+}
+
+.nodes-table tbody tr:nth-child(9) {
+    animation-delay: 160ms;
+}
+
+.nodes-table tbody tr:nth-child(10) {
+    animation-delay: 180ms;
+}
+
+/* Node ID Column */
+.node-id {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-purple);
+    background: rgba(139, 92, 246, 0.1);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+}
+
+/* Node Path */
+.node-path {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-cyan);
+    word-break: break-all;
+}
+
+/* Parent ID */
+.parent-id {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+}
+
+.parent-id.root {
+    color: var(--accent-pink);
+    font-style: italic;
+}
+
+/* Node Type in table */
+.type-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+}
+
+.type-badge.object {
+    background: rgba(139, 92, 246, 0.2);
+    color: var(--accent-purple);
+}
+
+.type-badge.array {
+    background: rgba(59, 130, 246, 0.2);
+    color: var(--accent-blue);
+}
+
+.type-badge.string {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--accent-green);
+}
+
+.type-badge.number {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--accent-orange);
+}
+
+.type-badge.boolean {
+    background: rgba(236, 72, 153, 0.2);
+    color: var(--accent-pink);
+}
+
+.type-badge.null {
+    background: var(--bg-glass);
+    color: var(--text-muted);
+}
+
+/* Value Cell */
+.value-cell {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.value-cell.string {
+    color: var(--accent-green);
+}
+
+.value-cell.number {
+    color: var(--accent-orange);
+}
+
+.value-cell.boolean {
+    color: var(--accent-pink);
+}
+
+.value-cell.null {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.value-cell.complex {
+    color: var(--text-tertiary);
+    font-style: italic;
+}
+
+/* Children count */
+.children-count {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    padding: 2px 6px;
+    background: var(--bg-glass);
+    border-radius: var(--radius-sm);
+}
+
+/* ============================================
+   JSON Editor
+   ============================================ */
+
+.editor-wrapper {
+    flex: 1;
+    padding: var(--space-md);
+    overflow: hidden;
+}
+
+#jsonEditor {
+    width: 100%;
+    height: 100%;
+    padding: var(--space-md);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    resize: none;
+    outline: none;
+    transition: border-color var(--duration-normal) var(--ease-out),
+        box-shadow var(--duration-normal) var(--ease-out);
+}
+
+#jsonEditor:focus {
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+#jsonEditor::placeholder {
+    color: var(--text-muted);
+}
+
+/* ============================================
+   Resizer
+   ============================================ */
+
+.resizer {
+    width: 8px;
+    cursor: col-resize;
+    background: transparent;
+    position: relative;
+    transition: background var(--duration-fast) var(--ease-out);
+}
+
+.resizer::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 40px;
+    background: var(--border-light);
+    border-radius: var(--radius-full);
+    transition: background var(--duration-fast) var(--ease-out),
+        height var(--duration-fast) var(--ease-out);
+}
+
+.resizer:hover::after {
+    background: var(--accent-purple);
+    height: 60px;
+}
+
+/* ============================================
+   Mindmap Preview - Horizontal Layout
+   ============================================ */
+
+/* Zoom Controls */
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    background: var(--bg-glass);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    margin: 0 var(--space-md);
+}
+
+.zoom-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.zoom-btn:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.zoom-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.zoom-level {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    min-width: 40px;
+    text-align: center;
+    user-select: none;
+}
+
+.mindmap-wrapper {
+    flex: 1;
+    overflow: auto;
+    padding: var(--space-xl);
+    cursor: grab;
+    position: relative;
+    user-select: none;
+    /* Prevent text selection during panning */
+}
+
+.mindmap-wrapper:active {
+    cursor: grabbing;
+}
+
+.mindmap-container {
+    min-height: 100%;
+    min-width: max-content;
+    transform-origin: 0 0;
+    /* Important for zooming */
+    /* Smooth layout transitions */
+    transition: transform 0.1s ease-out;
+    /* Slight transition for zooming */
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    color: var(--text-tertiary);
+}
+
+.empty-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: var(--space-lg);
+    opacity: 0.5;
+}
+
+.empty-icon svg {
+    width: 100%;
+    height: 100%;
+    stroke: var(--accent-purple);
+}
+
+.empty-state p {
+    font-size: 0.875rem;
+}
+
+/* ============================================
+   Mindmap Nodes - Horizontal Tree (Dynamic)
+   ============================================ */
+
+.mindmap-tree {
+    display: flex;
+    align-items: center;
+    /* Center root node */
+    padding: var(--space-2xl);
+    /* Enable smooth repositioning */
+    transition: all var(--duration-slow) var(--ease-smooth);
+}
+
+.mindmap-node {
+    display: flex;
+    align-items: center;
+    /* Center parent relative to children */
+    position: relative;
+    /* Smooth position adjustments */
+    transition: all var(--duration-slow) var(--ease-smooth);
+}
+
+/* Node Content Box */
+.node-content {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--node-branch);
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: default;
+    white-space: nowrap;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    font-size: 0.875rem;
+    /* Enhanced smooth transitions */
+    transition:
+        transform var(--duration-normal) var(--ease-spring),
+        box-shadow var(--duration-normal) var(--ease-out),
+        background var(--duration-normal) var(--ease-out);
+}
+
+.node-content:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.node-content:active {
+    transform: scale(0.98);
+}
+
+.node-content.expandable {
+    cursor: pointer;
+}
+
+/* Node Content Colors by Level */
+
+/* Level 0 - Root */
+.mindmap-tree>.mindmap-node>.node-content {
+    background: var(--node-lvl0);
+    color: var(--node-lvl0-text);
+    font-weight: 700;
+    padding: 12px 24px;
+    border: 2px solid var(--node-lvl0-border);
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.1);
+}
+
+.mindmap-tree>.mindmap-node>.node-content .node-key,
+.mindmap-tree>.mindmap-node>.node-content .node-value {
+    color: var(--node-lvl0-text);
+}
+
+/* Level 1 */
+.node-children>.mindmap-node>.node-content {
+    background: var(--node-lvl1);
+    color: var(--node-lvl1-text);
+    border: 1px solid var(--node-lvl1-border);
+}
+
+.node-children>.mindmap-node>.node-content .node-key,
+.node-children>.mindmap-node>.node-content .node-value {
+    color: var(--node-lvl1-text);
+}
+
+/* Level 2 */
+.node-children .node-children>.mindmap-node>.node-content {
+    background: var(--node-lvl2);
+    color: var(--node-lvl2-text);
+    border: 1px solid var(--node-lvl2-border);
+}
+
+.node-children .node-children>.mindmap-node>.node-content .node-key,
+.node-children .node-children>.mindmap-node>.node-content .node-value {
+    color: var(--node-lvl2-text);
+}
+
+/* Level 3 */
+.node-children .node-children .node-children>.mindmap-node>.node-content {
+    background: var(--node-lvl3);
+    color: var(--node-lvl3-text);
+    border: 1px solid var(--node-lvl3-border);
+}
+
+/* Level 4+ */
+.node-children .node-children .node-children .node-children>.mindmap-node>.node-content {
+    background: var(--node-lvl4);
+    color: var(--node-lvl4-text);
+    border: 1px solid var(--node-lvl4-border);
+}
+
+/* Leaf nodes - Overwrite with grey if it's a value terminal */
+.node-content.leaf-node {
+    background: var(--node-leaf) !important;
+    color: var(--node-leaf-text) !important;
+    border: 1px solid var(--node-leaf-border) !important;
+}
+
+.node-content.leaf-node .node-key,
+.node-content.leaf-node .node-value {
+    color: var(--node-leaf-text) !important;
+}
+
+/* Node Toggle - < > indicators */
+.node-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    color: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-left: 6px;
+    opacity: 0.7;
+    /* Enhanced spring animation for toggle */
+    transition:
+        transform var(--duration-normal) var(--ease-spring),
+        opacity var(--duration-fast) var(--ease-out),
+        background var(--duration-fast) var(--ease-out);
+}
+
+.node-content:hover .node-toggle {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Node Key */
+.node-key {
+    font-weight: 600;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+}
+
+/* Node Separator */
+.node-separator {
+    color: inherit;
+    opacity: 0.4;
+    margin: 0 2px;
+}
+
+/* Node Value */
+.node-value {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 150px;
+    opacity: 0.85;
+}
+
+/* Hide type badge in horizontal view */
+.node-type {
+    display: none;
+}
+
+/* Children Container - Horizontal with SMOOTH transitions */
+.node-children {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-left: 24px;
+    padding-left: 24px;
+    position: relative;
+    /* ... remainder unchanged ... */
+
+    /* SMOOTH animation properties */
+    overflow: hidden;
+    max-width: 0;
+    max-height: 0;
+    opacity: 0;
+    transform: translateX(-20px);
+
+    /* Enhanced easing for smoothness */
+    transition:
+        max-width var(--duration-slower) var(--ease-smooth),
+        max-height var(--duration-slower) var(--ease-smooth),
+        opacity var(--duration-slow) var(--ease-smooth),
+        transform var(--duration-slow) var(--ease-spring),
+        gap var(--duration-normal) var(--ease-smooth);
+}
+
+.node-children.expanded {
+    max-width: 5000px;
+    max-height: 5000px;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Connector Line from Parent to Children Spine */
+.node-children::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 24px;
+    height: 2px;
+    background: var(--connector-color);
+    transform: translateY(-50%) scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-slow) var(--ease-out);
+    z-index: 10;
+}
+
+.node-children.expanded::before {
+    transform: translateY(-50%) scaleX(1);
+}
+
+/* Remove centralized spine */
+.node-children.has-multiple::after {
+    display: none;
+}
+
+/* Individual child connectors - Horizontal line */
+.node-children>.mindmap-node::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: calc(50% - 1px);
+    width: 24px;
+    height: 2px;
+    background: var(--connector-color);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-slow) var(--ease-out), opacity var(--duration-fast);
+    opacity: 0;
+    z-index: 5;
+}
+
+/* COMPOSITE SPINE: Per-node vertical segments that form a perfect continuous bracket */
+.node-children.has-multiple>.mindmap-node::after {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--connector-color);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform var(--duration-slow) var(--ease-out);
+    opacity: 0;
+    z-index: 1;
+}
+
+/* Bracket Segment Logic */
+.node-children.has-multiple>.mindmap-node:first-child::after {
+    top: 50%;
+    height: 50%;
+    transform-origin: top;
+}
+
+.node-children.has-multiple>.mindmap-node:last-child::after {
+    top: 0;
+    height: 50%;
+    transform-origin: bottom;
+}
+
+/* Curve Caps - Positioned relatively for robustness */
+.node-children.has-multiple>.mindmap-node:first-child::before {
+    top: 50%;
+    height: 12px;
+    background: transparent;
+    border-top: 2px solid var(--connector-color) !important;
+    border-left: 2px solid var(--connector-color) !important;
+    border-top-left-radius: 12px;
+    transform-origin: left top;
+    margin-top: -1px;
+}
+
+.node-children.has-multiple>.mindmap-node:last-child::before {
+    top: auto;
+    bottom: 50%;
+    height: 12px;
+    background: transparent;
+    border-bottom: 2px solid var(--connector-color) !important;
+    border-left: 2px solid var(--connector-color) !important;
+    border-bottom-left-radius: 12px;
+    transform-origin: left bottom;
+    margin-bottom: -1px;
+}
+
+/* Unify expansion logic */
+.node-children.expanded>.mindmap-node::before,
+.node-children.expanded>.mindmap-node::after {
+    transform: scale(1) !important;
+    opacity: 1 !important;
+}
+
+/* Single child level: Hide segments */
+.node-children:not(.has-multiple)>.mindmap-node::after {
+    display: none !important;
+}
+
+/* Staggered animation for children - IMPROVED */
+.node-children.expanded>.mindmap-node {
+    animation: slideInHorizontal var(--duration-slow) var(--ease-spring) forwards;
+    opacity: 0;
+}
+
+.node-children.expanded>.mindmap-node:nth-child(1) {
+    animation-delay: 0ms;
+}
+
+.node-children.expanded>.mindmap-node:nth-child(2) {
+    animation-delay: 60ms;
+}
+
+.node-children.expanded>.mindmap-node:nth-child(3) {
+    animation-delay: 120ms;
+}
+
+.node-children.expanded>.mindmap-node:nth-child(4) {
+    animation-delay: 180ms;
+}
+
+.node-children.expanded>.mindmap-node:nth-child(5) {
+    animation-delay: 240ms;
+}
+
+.node-children.expanded>.mindmap-node:nth-child(6) {
+    animation-delay: 300ms;
+}
+
+.node-children.expanded>.mindmap-node:nth-child(7) {
+    animation-delay: 360ms;
+}
+
+.node-children.expanded>.mindmap-node:nth-child(8) {
+    animation-delay: 420ms;
+}
+
+@keyframes slideInHorizontal {
+    0% {
+        opacity: 0;
+        transform: translateX(-30px) scale(0.9);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateX(5px) scale(1.02);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* Collapse animation - IMPROVED smoothness */
+.node-children.collapsing {
+    max-width: 0 !important;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition:
+        max-width var(--duration-slow) var(--ease-in-out),
+        opacity var(--duration-normal) var(--ease-out),
+        transform var(--duration-normal) var(--ease-out);
+}
+
+.node-children.collapsing>.mindmap-node {
+    animation: slideOutHorizontal var(--duration-normal) var(--ease-in-out) forwards;
+}
+
+@keyframes slideOutHorizontal {
+    from {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(-20px) scale(0.9);
+    }
+}
+
+/* Array index styling */
+.node-content.array-item .node-key {
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-purple);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 900px) {
+    .main-content {
+        flex-direction: column;
+    }
+
+    .editor-panel,
+    .preview-panel {
+        flex: 1;
+        min-width: auto;
+        min-height: 300px;
+    }
+
+    .resizer {
+        width: 100%;
+        height: 8px;
+        cursor: row-resize;
+    }
+
+    .resizer::after {
+        width: 40px;
+        height: 4px;
+    }
+
+    .header-actions .btn span:not(.btn svg) {
+        display: none;
+    }
+
+    .header-actions .btn {
+        padding: var(--space-sm);
+    }
+
+    .panel-header {
+        padding: var(--space-sm) var(--space-md);
+    }
+}
+
+@media (max-width: 600px) {
+    .app-container {
+        padding: var(--space-sm);
+    }
+
+    .app-header {
+        flex-direction: column;
+        gap: var(--space-md);
+        padding: var(--space-md);
+    }
+
+    .logo h1 {
+        font-size: 1.25rem;
+    }
+
+    .header-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* ============================================
+   Animation Utils
+   ============================================ */
+
+.fade-in {
+    animation: fadeIn var(--duration-normal) var(--ease-out);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.scale-in {
+    animation: scaleIn var(--duration-normal) var(--ease-spring);
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* GPU acceleration for smoother animations */
+.mindmap-tree,
+.mindmap-node,
+.node-content,
+.node-children {
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
